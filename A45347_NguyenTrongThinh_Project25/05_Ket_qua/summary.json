@@ -1,0 +1,53 @@
+{
+  "spark_version": "3.5.3",
+  "master": "local[2]",
+  "shuffle_partitions": 4,
+  "input_root": "hdfs://127.0.0.1:9000/user/student/air_quality/raw",
+  "output_root": "hdfs://127.0.0.1:9000/user/student/air_quality/warehouse",
+  "counts": {
+    "raw_rows": 10996,
+    "invalid_rows": 108,
+    "unknown_station_rows": 0,
+    "duplicate_rows": 108,
+    "clean_rows": 10780,
+    "balance_ok": true
+  },
+  "clean_partitions": 1,
+  "zone_hours": 60,
+  "alert_zone_hours": 2,
+  "alerts": [
+    {
+      "zone_id": "Z01",
+      "hour_utc": "2026-01-01 01:00:00",
+      "avg_pm25": 64.0,
+      "station_count": 15
+    },
+    {
+      "zone_id": "Z01",
+      "hour_utc": "2026-01-01 02:00:00",
+      "avg_pm25": 64.32,
+      "station_count": 15
+    }
+  ],
+  "gaps_over_15min": 5,
+  "confusion": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "tn": 58
+  },
+  "corr_pm25_rain": -0.2427,
+  "rain_compare": [
+    {
+      "rain_group": "NO_RAIN",
+      "zone_hours": 54,
+      "avg_pm25": 23.54
+    },
+    {
+      "rain_group": "RAIN",
+      "zone_hours": 6,
+      "avg_pm25": 17.39
+    }
+  ],
+  "elapsed_seconds": 43.2
+}

@@ -1,0 +1,11 @@
+sent=300 elapsed=0.0s rate=300/s
+sent=600 elapsed=1.0s rate=300/s
+sent=900 elapsed=2.0s rate=300/s
+sent=1200 elapsed=3.0s rate=300/s
+sent=1500 elapsed=4.0s rate=300/s
+sent=1800 elapsed=5.0s rate=300/s
+sent=2100 elapsed=6.0s rate=300/s
+sent=2400 elapsed=7.0s rate=300/s
+sent=2700 elapsed=8.0s rate=300/s
+sent=3000 elapsed=9.0s rate=300/s
+REPLAY_DONE sent=3000 seconds=10.0 rate=300

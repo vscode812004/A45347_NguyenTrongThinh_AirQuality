@@ -1,0 +1,7 @@
+chi_so,gia_tri,ghi_chu
+TP,2,zone-hour cảnh báo trùng episode Z01
+FP,0,
+FN,0,
+TN,58,
+gap_phat_hien,5,ST0001-ST0005 khoảng 25 phút
+corr_pm25_rain,-0.2427,mô tả không nhân quả

@@ -1,0 +1,8 @@
+BENCH spark=3.5.3 master=local[2] shuffle=8 repeats=3
+BENCH {'scale': 'S', 'clean_rows': 518380, 'partitions': 2, 'config': 'baseline', 'runs_seconds': '7.067;1.926;1.999', 'median_seconds': 1.999, 'records_per_second': 259320, 'cache_materialize_seconds': '', 'checksum': 3295.34}
+BENCH {'scale': 'S', 'clean_rows': 518380, 'partitions': 2, 'config': 'cache', 'runs_seconds': '2.706;1.953;1.298', 'median_seconds': 1.953, 'records_per_second': 265428, 'cache_materialize_seconds': 4.389, 'checksum': 3295.34}
+BENCH {'scale': 'M', 'clean_rows': 2591980, 'partitions': 2, 'config': 'baseline', 'runs_seconds': '2.701;2.256;1.857', 'median_seconds': 2.256, 'records_per_second': 1148927, 'cache_materialize_seconds': '', 'checksum': 16309.99}
+BENCH {'scale': 'M', 'clean_rows': 2591980, 'partitions': 2, 'config': 'cache', 'runs_seconds': '1.707;1.986;1.835', 'median_seconds': 1.835, 'records_per_second': 1412523, 'cache_materialize_seconds': 6.222, 'checksum': 16309.99}
+BENCH {'scale': 'L', 'clean_rows': 5183980, 'partitions': 2, 'config': 'baseline', 'runs_seconds': '3.505;3.801;3.572', 'median_seconds': 3.572, 'records_per_second': 1451282, 'cache_materialize_seconds': '', 'checksum': 32571.61}
+BENCH {'scale': 'L', 'clean_rows': 5183980, 'partitions': 2, 'config': 'cache', 'runs_seconds': '3.375;3.904;3.316', 'median_seconds': 3.375, 'records_per_second': 1535994, 'cache_materialize_seconds': 11.943, 'checksum': 32571.61}
+BENCH_DONE evidence/benchmark_results.csv

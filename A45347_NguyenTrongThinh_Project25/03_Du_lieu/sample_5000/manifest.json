@@ -1,0 +1,30 @@
+{
+  "seed": 25,
+  "sample_rows_air": 5000,
+  "rate_events_per_second": 100,
+  "burst_rate": 300,
+  "source": "trích 5.000 dòng đầu của bộ mẫu 3 giờ (10.996 dòng)",
+  "full_sample_manifest": "data/sample/manifest.json trong mã nguồn gốc",
+  "files": {
+    "sample_5000/air.csv": {
+      "bytes": 420067,
+      "sha256": "a97b8a3d27a87dda17defe02ee5b8cca9a4e640ad9228d869b5b8534aecf879e"
+    },
+    "sample_5000/stations.csv": {
+      "bytes": 9859,
+      "sha256": "dfdc5011510e191ec168b4ae2ac263835ecc669ab3292570b5ebe2287501fdf9"
+    },
+    "sample_5000/weather.csv": {
+      "bytes": 2073,
+      "sha256": "a4d957a8adb4a308b454e2489a62c71a7fb6cd19f629f78c09443f567a6ac49d"
+    },
+    "ground_truth/episodes.csv": {
+      "bytes": 105,
+      "sha256": "a9304c192764fd1510ddb59a9435f085ca6fa188e2102d2b10676eff17180b86"
+    },
+    "ground_truth/station_outages.csv": {
+      "bytes": 409,
+      "sha256": "8b70c002d3928b8544844d02e2067833c5d4ee94f44aaf835fb42601f047a530"
+    }
+  }
+}

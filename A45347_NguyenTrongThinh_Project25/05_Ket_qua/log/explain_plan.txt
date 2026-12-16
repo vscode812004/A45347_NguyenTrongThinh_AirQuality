@@ -1,0 +1,12 @@
+== Parsed Logical Plan ==
+'Aggregate ['hour_utc, 'station_id], ['hour_utc, 'station_id, avg('pm25_ug_m3) AS avg_pm25#51]
++- Project [station_id#0, event_id#1, event_time#2, ingest_time#3, pm25_ug_m3#4, pm10_ug_m3#5, temp_c#6, humidity_pct#7, zone_id#8, lat#9, lon#10, date_trunc(hour, event_time#2, Some(UTC)) AS hour_utc#24]
+   +- Relation [station_id#0,event_id#1,event_time#2,ingest_time#3,pm25_ug_m3#4,pm10_ug_m3#5,temp_c#6,humidity_pct#7,zone_id#8,lat#9,lon#10,hour_utc#11] parquet
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- HashAggregate(keys=[hour_utc#24, station_id#0], functions=[avg(pm25_ug_m3#4)], output=[hour_utc#24, station_id#0, avg_pm25#51])
+   +- Exchange hashpartitioning(hour_utc#24, station_id#0, 200), ENSURE_REQUIREMENTS, [plan_id=111]
+      +- HashAggregate(keys=[hour_utc#24, station_id#0], functions=[partial_avg(pm25_ug_m3#4)], output=[hour_utc#24, station_id#0, sum#65, count#66L])
+         +- Project [station_id#0, pm25_ug_m3#4, date_trunc(hour, event_time#2, Some(UTC)) AS hour_utc#24]
+            +- FileScan parquet [station_id#0,event_time#2,pm25_ug_m3#4] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/hatch/workspace/cs330_project25/package/CS330_Project25_Air..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<station_id:string,event_time:timestamp,pm25_ug_m3:double>

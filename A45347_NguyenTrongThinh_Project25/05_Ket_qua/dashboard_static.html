@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">
+<style>body{font-family:Arial;margin:30px;color:#222}h1{color:#1a3a5c}
+.kpi{display:inline-block;border:1px solid #1a5276;border-radius:8px;padding:12px 18px;margin:6px}
+.kpi b{font-size:26px;color:#1a5276}table{border-collapse:collapse;margin:10px 0}
+td,th{border:1px solid #999;padding:6px 12px}th{background:#d9e2f3}</style></head><body>
+<h1>Giám sát chất lượng không khí đô thị — Project 25</h1>
+<p>Bản xuất tĩnh từ dữ liệu Serving thật của lần chạy HDFS + PySpark (bộ mẫu 3 giờ).
+Dashboard tương tác: <code>streamlit run dashboard/app.py</code> (bộ lọc khu vực/ngày).
+Dữ liệu mô phỏng; ngưỡng PM2.5 &gt; 50 µg/m³ không phải AQI chính thức.</p>
+<div class="kpi">Dòng sạch<br><b>10,780</b></div>
+<div class="kpi">Zone-hour<br><b>60</b></div>
+<div class="kpi">Giờ cảnh báo<br><b>2</b></div>
+<div class="kpi">Mất tín hiệu &gt;15 phút<br><b>5</b></div>
+<h2>Cảnh báo</h2><table><tr><th>Khu vực</th><th>Giờ</th><th>PM2.5</th><th>Số trạm</th><th>Trạng thái</th></tr><tr><td>Z01</td><td>2026-01-01T01:00:00.000Z UTC</td><td>64.00</td><td>15</td><td>ALERT</td></tr><tr><td>Z01</td><td>2026-01-01T02:00:00.000Z UTC</td><td>64.32</td><td>15</td><td>ALERT</td></tr></table>
+<h2>Top khu vực theo PM2.5 trung bình mẫu</h2><table><tr><th>Khu vực</th><th>PM2.5</th></tr><tr><td>Z01</td><td>50.00</td></tr><tr><td>Z13</td><td>27.43</td></tr><tr><td>Z06</td><td>26.95</td></tr><tr><td>Z05</td><td>26.74</td></tr><tr><td>Z07</td><td>26.69</td></tr></table>
+<img src="../output/figures/fig_z01_pm25.png" width="900">
+</body></html>
