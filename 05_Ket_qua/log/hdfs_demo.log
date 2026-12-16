@@ -1,0 +1,76 @@
+namenode is running as process 3641.  Stop it first and ensure /tmp/hadoop-root-namenode.pid file is empty before retry.
+datanode is running as process 3703.  Stop it first and ensure /tmp/hadoop-root-datanode.pid file is empty before retry.
+3703 DataNode
+3641 NameNode
+5439 Jps
+Configured Capacity: 161042399232 (149.98 GB)
+Present Capacity: 54374970736 (50.64 GB)
+DFS Remaining: 54374023168 (50.64 GB)
+DFS Used: 947568 (925.36 KB)
+DFS Used%: 0.00%
+Replicated Blocks:
+	Under replicated blocks: 0
+	Blocks with corrupt replicas: 0
+	Missing blocks: 0
+	Missing blocks (with replication factor 1): 0
+	Badly Distributed Blocks: 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+Erasure Coded Block Groups: 
+	Low redundancy block groups: 0
+	Block groups with corrupt internal blocks: 0
+	Missing block groups: 0
+	Badly Distributed Blocks: 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+Found 5 items
+-rw-r--r--   1 root supergroup    902.0 K 2026-12-16 14:48 /user/student/air_quality/raw/air.csv
+-rw-r--r--   1 root supergroup        105 2026-12-16 14:48 /user/student/air_quality/raw/episodes.csv
+-rw-r--r--   1 root supergroup        409 2026-12-16 14:48 /user/student/air_quality/raw/station_outages.csv
+-rw-r--r--   1 root supergroup      9.6 K 2026-12-16 14:48 /user/student/air_quality/raw/stations.csv
+-rw-r--r--   1 root supergroup      2.0 K 2026-12-16 14:48 /user/student/air_quality/raw/weather.csv
+Connecting to namenode via http://localhost:9870/fsck?ugi=root&files=1&blocks=1&locations=1&path=%2Fuser%2Fstudent%2Fair_quality%2Fraw%2Fair.csv
+FSCK started by root (auth:SIMPLE) from /127.0.0.1 for path /user/student/air_quality/raw/air.csv at Wed Dec 16 14:48:11 ICT 2026
+
+/user/student/air_quality/raw/air.csv 923663 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-737490980-127.0.0.1-1797406849689:blk_1073741830_1006 len=923663 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-d63e6530-ee17-4921-9010-77f3376029c1,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	1
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	923663 B
+ Total files:	1
+ Total blocks (validated):	1 (avg. block size 923663 B)
+ Minimally replicated blocks:	1 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	1
+ Average block replication:	1.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Wed Dec 16 14:48:11 ICT 2026 in 2 milliseconds
+
+
+The filesystem under path '/user/student/air_quality/raw/air.csv' is HEALTHY

@@ -1,0 +1,52 @@
+COUNTS {"raw_rows": 10996, "invalid_rows": 108, "unknown_station_rows": 0, "duplicate_rows": 108, "clean_rows": 10780, "balance_ok": true}
+== Parsed Logical Plan ==
+'Project [zone_id#305, hour_utc#308, avg_pm25#349, station_count#350L, sample_count#352L, status#359, wind_m_s#26, rain_mm#27, CASE WHEN isnull('rain_mm) THEN UNKNOWN WHEN ('rain_mm > 0) THEN RAIN ELSE NO_RAIN END AS rain_group#375]
++- Project [zone_id#305, hour_utc#308, avg_pm25#349, station_count#350L, sample_count#352L, status#359, wind_m_s#26, rain_mm#27]
+   +- Join LeftOuter, ((zone_id#305 = zone_id#24) AND (hour_utc#308 = hour_utc#25))
+      :- Project [zone_id#305, hour_utc#308, avg_pm25#349, station_count#350L, sample_count#352L, CASE WHEN (station_count#350L < cast(3 as bigint)) THEN INSUFFICIENT_DATA WHEN (avg_pm25#349 > cast(50 as double)) THEN ALERT ELSE NORMAL END AS status#359]
+      :  +- Aggregate [zone_id#305, hour_utc#308], [zone_id#305, hour_utc#308, avg(station_pm25_avg#334) AS avg_pm25#349, count(distinct station_id#297) AS station_count#350L, sum(sample_count#336L) AS sample_count#352L]
+      :     +- Aggregate [station_id#297, zone_id#305, hour_utc#308], [station_id#297, zone_id#305, hour_utc#308, avg(pm25_ug_m3#301) AS station_pm25_avg#334, count(1) AS sample_count#336L]
+      :        +- Relation [station_id#297,event_id#298,event_time#299,ingest_time#300,pm25_ug_m3#301,pm10_ug_m3#302,temp_c#303,humidity_pct#304,zone_id#305,lat#306,lon#307,hour_utc#308] parquet
+      +- Relation [zone_id#24,hour_utc#25,wind_m_s#26,rain_mm#27] csv
+
+== Analyzed Logical Plan ==
+zone_id: string, hour_utc: timestamp, avg_pm25: double, station_count: bigint, sample_count: bigint, status: string, wind_m_s: double, rain_mm: double, rain_group: string
+Project [zone_id#305, hour_utc#308, avg_pm25#349, station_count#350L, sample_count#352L, status#359, wind_m_s#26, rain_mm#27, CASE WHEN isnull(rain_mm#27) THEN UNKNOWN WHEN (rain_mm#27 > cast(0 as double)) THEN RAIN ELSE NO_RAIN END AS rain_group#375]
++- Project [zone_id#305, hour_utc#308, avg_pm25#349, station_count#350L, sample_count#352L, status#359, wind_m_s#26, rain_mm#27]
+   +- Join LeftOuter, ((zone_id#305 = zone_id#24) AND (hour_utc#308 = hour_utc#25))
+      :- Project [zone_id#305, hour_utc#308, avg_pm25#349, station_count#350L, sample_count#352L, CASE WHEN (station_count#350L < cast(3 as bigint)) THEN INSUFFICIENT_DATA WHEN (avg_pm25#349 > cast(50 as double)) THEN ALERT ELSE NORMAL END AS status#359]
+      :  +- Aggregate [zone_id#305, hour_utc#308], [zone_id#305, hour_utc#308, avg(station_pm25_avg#334) AS avg_pm25#349, count(distinct station_id#297) AS station_count#350L, sum(sample_count#336L) AS sample_count#352L]
+      :     +- Aggregate [station_id#297, zone_id#305, hour_utc#308], [station_id#297, zone_id#305, hour_utc#308, avg(pm25_ug_m3#301) AS station_pm25_avg#334, count(1) AS sample_count#336L]
+      :        +- Relation [station_id#297,event_id#298,event_time#299,ingest_time#300,pm25_ug_m3#301,pm10_ug_m3#302,temp_c#303,humidity_pct#304,zone_id#305,lat#306,lon#307,hour_utc#308] parquet
+      +- Relation [zone_id#24,hour_utc#25,wind_m_s#26,rain_mm#27] csv
+
+== Optimized Logical Plan ==
+Project [zone_id#305, hour_utc#308, avg_pm25#349, station_count#350L, sample_count#352L, status#359, wind_m_s#26, rain_mm#27, CASE WHEN isnull(rain_mm#27) THEN UNKNOWN WHEN (rain_mm#27 > 0.0) THEN RAIN ELSE NO_RAIN END AS rain_group#375]
++- Join LeftOuter, ((zone_id#305 = zone_id#24) AND (hour_utc#308 = hour_utc#25))
+   :- Project [zone_id#305, hour_utc#308, avg_pm25#349, station_count#350L, sample_count#352L, CASE WHEN (station_count#350L < 3) THEN INSUFFICIENT_DATA WHEN (avg_pm25#349 > 50.0) THEN ALERT ELSE NORMAL END AS status#359]
+   :  +- Aggregate [zone_id#305, hour_utc#308], [zone_id#305, hour_utc#308, avg(station_pm25_avg#334) AS avg_pm25#349, count(distinct station_id#297) AS station_count#350L, sum(sample_count#336L) AS sample_count#352L]
+   :     +- Aggregate [station_id#297, zone_id#305, hour_utc#308], [station_id#297, zone_id#305, hour_utc#308, avg(pm25_ug_m3#301) AS station_pm25_avg#334, count(1) AS sample_count#336L]
+   :        +- Project [station_id#297, pm25_ug_m3#301, zone_id#305, hour_utc#308]
+   :           +- Relation [station_id#297,event_id#298,event_time#299,ingest_time#300,pm25_ug_m3#301,pm10_ug_m3#302,temp_c#303,humidity_pct#304,zone_id#305,lat#306,lon#307,hour_utc#308] parquet
+   +- Filter (isnotnull(zone_id#24) AND isnotnull(hour_utc#25))
+      +- Relation [zone_id#24,hour_utc#25,wind_m_s#26,rain_mm#27] csv
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- Project [zone_id#305, hour_utc#308, avg_pm25#349, station_count#350L, sample_count#352L, status#359, wind_m_s#26, rain_mm#27, CASE WHEN isnull(rain_mm#27) THEN UNKNOWN WHEN (rain_mm#27 > 0.0) THEN RAIN ELSE NO_RAIN END AS rain_group#375]
+   +- BroadcastHashJoin [zone_id#305, hour_utc#308], [zone_id#24, hour_utc#25], LeftOuter, BuildRight, false
+      :- Project [zone_id#305, hour_utc#308, avg_pm25#349, station_count#350L, sample_count#352L, CASE WHEN (station_count#350L < 3) THEN INSUFFICIENT_DATA WHEN (avg_pm25#349 > 50.0) THEN ALERT ELSE NORMAL END AS status#359]
+      :  +- HashAggregate(keys=[zone_id#305, hour_utc#308], functions=[avg(station_pm25_avg#334), sum(sample_count#336L), count(distinct station_id#297)], output=[zone_id#305, hour_utc#308, avg_pm25#349, station_count#350L, sample_count#352L])
+      :     +- Exchange hashpartitioning(zone_id#305, hour_utc#308, 4), ENSURE_REQUIREMENTS, [plan_id=1556]
+      :        +- HashAggregate(keys=[zone_id#305, hour_utc#308], functions=[merge_avg(station_pm25_avg#334), merge_sum(sample_count#336L), partial_count(distinct station_id#297)], output=[zone_id#305, hour_utc#308, sum#387, count#388L, sum#390L, count#393L])
+      :           +- HashAggregate(keys=[zone_id#305, hour_utc#308, station_id#297], functions=[merge_avg(station_pm25_avg#334), merge_sum(sample_count#336L)], output=[zone_id#305, hour_utc#308, station_id#297, sum#387, count#388L, sum#390L])
+      :              +- HashAggregate(keys=[zone_id#305, hour_utc#308, station_id#297], functions=[partial_avg(station_pm25_avg#334), partial_sum(sample_count#336L)], output=[zone_id#305, hour_utc#308, station_id#297, sum#387, count#388L, sum#390L])
+      :                 +- HashAggregate(keys=[station_id#297, zone_id#305, hour_utc#308], functions=[avg(pm25_ug_m3#301), count(1)], output=[station_id#297, zone_id#305, hour_utc#308, station_pm25_avg#334, sample_count#336L])
+      :                    +- Exchange hashpartitioning(station_id#297, zone_id#305, hour_utc#308, 4), ENSURE_REQUIREMENTS, [plan_id=1550]
+      :                       +- HashAggregate(keys=[station_id#297, zone_id#305, hour_utc#308], functions=[partial_avg(pm25_ug_m3#301), partial_count(1)], output=[station_id#297, zone_id#305, hour_utc#308, sum#398, count#399L, count#400L])
+      :                          +- FileScan parquet [station_id#297,pm25_ug_m3#301,zone_id#305,hour_utc#308] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://127.0.0.1:9000/user/student/air_quality/warehouse/clean/air], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<station_id:string,pm25_ug_m3:double,zone_id:string,hour_utc:timestamp>
+      +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false], input[1, timestamp, false]),false), [plan_id=1560]
+         +- Filter (isnotnull(zone_id#24) AND isnotnull(hour_utc#25))
+            +- FileScan csv [zone_id#24,hour_utc#25,wind_m_s#26,rain_mm#27] Batched: false, DataFilters: [isnotnull(zone_id#24), isnotnull(hour_utc#25)], Format: CSV, Location: InMemoryFileIndex(1 paths)[hdfs://127.0.0.1:9000/user/student/air_quality/raw/weather.csv], PartitionFilters: [], PushedFilters: [IsNotNull(zone_id), IsNotNull(hour_utc)], ReadSchema: struct<zone_id:string,hour_utc:timestamp,wind_m_s:double,rain_mm:double>
+
+SUMMARY {"spark_version": "3.5.3", "master": "local[2]", "shuffle_partitions": 4, "input_root": "hdfs://127.0.0.1:9000/user/student/air_quality/raw", "output_root": "hdfs://127.0.0.1:9000/user/student/air_quality/warehouse", "counts": {"raw_rows": 10996, "invalid_rows": 108, "unknown_station_rows": 0, "duplicate_rows": 108, "clean_rows": 10780, "balance_ok": true}, "clean_partitions": 1, "zone_hours": 60, "alert_zone_hours": 2, "alerts": [{"zone_id": "Z01", "hour_utc": "2026-01-01 01:00:00", "avg_pm25": 64.0, "station_count": 15}, {"zone_id": "Z01", "hour_utc": "2026-01-01 02:00:00", "avg_pm25": 64.32, "station_count": 15}], "gaps_over_15min": 5, "confusion": {"tp": 2, "fp": 0, "fn": 0, "tn": 58}, "corr_pm25_rain": -0.2427, "rain_compare": [{"rain_group": "NO_RAIN", "zone_hours": 54, "avg_pm25": 23.54}, {"rain_group": "RAIN", "zone_hours": 6, "avg_pm25": 17.39}], "elapsed_seconds": 43.2}

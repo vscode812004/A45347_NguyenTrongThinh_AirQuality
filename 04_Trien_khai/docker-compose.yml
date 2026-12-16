@@ -1,0 +1,14 @@
+# Phương án Docker Compose tham khảo (một máy, học tập).
+# Phương án đã chạy thật và khuyến nghị: WSL2/Ubuntu + Hadoop 3.5.0 +
+# Spark 3.5.3 bin-without-hadoop theo HUONG_DAN_THUC_HANH_TU_SO_0.md.
+services:
+  namenode:
+    image: apache/hadoop:3
+    command: ["hdfs", "namenode"]
+    ports: ["9870:9870", "9000:9000"]
+    environment:
+      - ENSURE_NAMENODE_DIR=/tmp/hadoop-root/dfs/name
+  datanode:
+    image: apache/hadoop:3
+    command: ["hdfs", "datanode"]
+    depends_on: [namenode]

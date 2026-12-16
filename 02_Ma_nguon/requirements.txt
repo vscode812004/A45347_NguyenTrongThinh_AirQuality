@@ -1,0 +1,6 @@
+pandas>=2.0
+streamlit>=1.30
+matplotlib>=3.8
+pyarrow>=14.0
+# PySpark 3.5.3 dùng bản phân phối Apache Spark bin-without-hadoop
+# (không cài qua pip để tránh lệch client HDFS 3.5.0)
